@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblio Infinity — Citation, Validation, Methods & Ethics | DrAIStudio</title>
+<meta name="description" content="How to cite Biblio Infinity, its 82-check validation against networkx and textbook references (Brandes betweenness, Louvain, Kleinberg bursts, RPYS, Bradford, Lotka), the algorithms implemented, reproducibility, ethics, and known limitations.">
+<link rel="canonical" href="https://draistudio.com/biblioinfinity/about.html">
+<meta property="og:title" content="Biblio Infinity — Citation, Validation & Methods">
+<meta property="og:url" content="https://draistudio.com/biblioinfinity/about.html">
+<meta property="og:image" content="https://draistudio.com/assets/og-cover.png">
+<script defer src="/assets/analytics.js?v=2026-05-31"></script>
+<link rel="icon" type="image/png" href="/assets/logo-avatar-small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--muted:#5b6472;--wash:#f6f8fb;--soft:#eef4f9;--line:#d8dee8;--navy:#12324f;--blue:#1f4e79;--green:#13795b;--radius:8px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+.wrap{width:min(960px,calc(100% - 32px));margin:0 auto}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{color:var(--navy);text-decoration:none;font-weight:800}
+.brand .chip{background:var(--blue);color:#fff;border-radius:999px;font-size:.7rem;padding:3px 10px;margin-left:8px}
+.nav a{color:#273243;text-decoration:none;font-weight:700;font-size:.92rem}
+h1{font-size:1.9rem;margin:34px 0 8px}h2{font-size:1.25rem;margin:34px 0 10px;color:var(--navy)}h3{font-size:1rem;margin:18px 0 6px}
+.note{color:var(--muted);font-size:.9rem}
+.card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:18px 20px;margin:14px 0;box-shadow:0 6px 22px rgba(18,50,79,.05)}
+.cite-box{background:var(--wash);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;font-size:.92rem;margin:8px 0;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace}
+.btn{min-height:34px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--navy);padding:5px 13px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:Inter,sans-serif}
+.btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:10px 0}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--soft);font-weight:700}
+.ok{color:var(--green);font-weight:700}
+ul{padding-left:20px}li{margin:4px 0}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0;color:var(--muted);font-size:.86rem}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:8px;padding:10px 18px;font-size:.9rem;z-index:99;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap nav">
+  <a class="brand" href="/biblioinfinity/">Biblio Infinity <span class="chip">v1.0</span></a>
+  <nav style="display:flex;gap:16px;flex-wrap:wrap">
+    <a href="/biblioinfinity/">← Back to the tool</a><a href="/smartsem/about.html">SmartSEM validation</a><a href="/">DrAIStudio</a>
+  </nav>
+</div></div>
+<main class="wrap">
+
+<h1>Citation, validation, methods &amp; ethics</h1>
+<p class="note">Biblio Infinity v1.0 (beta) · 11 June 2026 · this page is the canonical reference for citing the tool and auditing how it computes.</p>
+
+<h2 id="cite">📌 How to cite Biblio Infinity</h2>
+<div class="card">
+  <h3>APA (7th ed.)</h3>
+  <div class="cite-box" id="citeAPA">Inam, A. (2026). Biblio Infinity: AI-assisted bibliometric analysis and science mapping in the browser (Version 1.0) [Computer software]. DrAIStudio. https://doi.org/10.5281/zenodo.20648810</div>
+  <button class="btn primary" data-copy="citeAPA">Copy APA</button>
+  <h3>BibTeX</h3>
+  <div class="cite-box" id="citeBib">@software{inam2026biblioinfinity,
+  author    = {Inam, Aneeq},
+  title     = {Biblio Infinity: AI-assisted bibliometric analysis and science mapping in the browser},
+  version   = {1.0},
+  year      = {2026},
+  publisher = {DrAIStudio},
+  doi       = {10.5281/zenodo.20648810},
+  url       = {https://draistudio.com/biblioinfinity/}
+}</div>
+  <button class="btn" data-copy="citeBib">Copy BibTeX</button>
+  <h3>RIS (EndNote / Mendeley / Zotero)</h3>
+  <div class="cite-box" id="citeRIS">TY  - COMP
+AU  - Inam, Aneeq
+TI  - Biblio Infinity: AI-assisted bibliometric analysis and science mapping in the browser
+PY  - 2026
+ET  - 1.0
+PB  - DrAIStudio
+DO  - 10.5281/zenodo.20648810
+UR  - https://draistudio.com/biblioinfinity/
+ER  -</div>
+  <button class="btn" data-copy="citeRIS">Copy RIS</button>
+  <p class="note"><b>License:</b> MIT (<a href="/biblioinfinity/LICENSE.txt">full text</a>) · <b>Cite all versions (concept DOI):</b> <a href="https://doi.org/10.5281/zenodo.20648810">10.5281/zenodo.20648810</a> · <b>v1.0 archive DOI:</b> <a href="https://doi.org/10.5281/zenodo.20648811">10.5281/zenodo.20648811</a> · archived on <a href="https://zenodo.org/records/20648811">Zenodo</a>. Machine-readable metadata: <a href="/biblioinfinity/CITATION.cff">CITATION.cff</a>. Author ORCID: <a href="https://orcid.org/0000-0001-7682-2244">0000-0001-7682-2244</a>.</p>
+</div>
+
+<h2 id="validation">✅ Validation — 82 parity checks against reference implementations</h2>
+<div class="card">
+<p>Biblio Infinity's metric and network routines are validated against independent reference implementations. The audit has three layers: (1) the exact functions served to your browser are extracted verbatim from the live page and hash-locked (a <i>sync guard</i> fails the suite if the live code ever differs from the validated code); (2) the extracted functions run on a 90-document reference corpus and must match values computed independently in Python (networkx, python-louvain, textbook formulas); (3) clustering quality is cross-checked between languages. The full harness is downloadable below.</p>
+<table>
+<thead><tr><th>Module</th><th>Validated against</th><th>Checks</th><th>Agreement</th></tr></thead>
+<tbody>
+<tr><td>Scopus CSV parsing (records, authors, keywords, references, citations, years)</td><td>known-design corpus (90 docs)</td><td>6</td><td class="ok">exact</td></tr>
+<tr><td>Corpus statistics (mean citations, h-index, g-index, international co-authorship, top source/country)</td><td>manual Python (textbook definitions: Hirsch 2005; Egghe 2006)</td><td>9</td><td class="ok">exact / ≤ 1e-9</td></tr>
+<tr><td>Keyword co-occurrence graph (item occurrence + full-counting link weights, minOcc filter)</td><td>itertools pair counting (Python)</td><td>~20</td><td class="ok">exact</td></tr>
+<tr><td>Association-strength normalization (van Eck &amp; Waltman 2009)</td><td>formula audit on every link + Python cross-check</td><td>2</td><td class="ok">≤ 1e-12</td></tr>
+<tr><td>Betweenness centrality (Brandes 2001)</td><td>networkx betweenness_centrality (normalized)</td><td>1 (max abs diff over all nodes)</td><td class="ok">≤ 1e-9</td></tr>
+<tr><td>Louvain clustering + modularity Q (Blondel et al. 2008; Newman 2006)</td><td>networkx modularity on the same partition + python-louvain best-partition quality band</td><td>4</td><td class="ok">Q cross-language ≤ 5e-4 (display rounding); quality ≥ best − 0.05</td></tr>
+<tr><td>Network-level metrics (density, mean degree, components, clustering coefficient, mean path length, diameter)</td><td>networkx</td><td>8</td><td class="ok">exact / ≤ 1e-9</td></tr>
+<tr><td>Reference co-citation &amp; bibliographic coupling edge weights (Small 1973; Kessler 1963)</td><td>itertools/set counting (Python)</td><td>~10</td><td class="ok">exact</td></tr>
+<tr><td>RPYS — reference publication year spectroscopy (Marx et al. 2014)</td><td>independent median-deviation implementation (Python)</td><td>3 (incl. all peak years)</td><td class="ok">exact</td></tr>
+<tr><td>Bradford's Law zones &amp; Lotka's Law fit (Bradford 1934; Lotka 1926)</td><td>manual Python (cumulative thirds; log-log least squares)</td><td>6</td><td class="ok">exact / ≤ 1e-9</td></tr>
+<tr><td>Kleinberg burst detection (Kleinberg 2003)</td><td>independent 2-state Viterbi implementation (Python): burst interval on synthetic spike + flat-series null</td><td>3</td><td class="ok">interval exact</td></tr>
+<tr><td>Reference-string parsing (refKey/refYear, Scopus &amp; WoS formats), country canonicalization</td><td>known cases</td><td>5</td><td class="ok">exact</td></tr>
+<tr><td>Cross-language phase (networkx Q of tool partition; python-louvain quality band)</td><td>—</td><td>2</td><td class="ok">pass</td></tr>
+</tbody></table>
+<p><b>Total: 82 / 82 checks passing</b> on the v1.0 build, plus the sync guard proving the audited functions are byte-identical to the code served at /biblioinfinity/. The reference corpus is simulated with known structure (3 keyword themes + bridge terms, Bradford-skewed sources, citation classics seeded in references), so recovery of the designed structure is itself part of the audit.</p>
+<p><a class="btn primary" href="/biblioinfinity/validation-package.tar.gz" download>⬇ Download validation package (extractor + corpus + reference generators + tests)</a></p>
+</div>
+
+<h2 id="methods">🔬 Methods &amp; algorithms implemented</h2>
+<div class="card">
+<ul>
+<li><b>Science mapping.</b> Keyword co-occurrence, co-authorship, country collaboration, direct citation, reference co-citation (Small, 1973) and bibliographic coupling (Kessler, 1963) networks; full and fractional counting; association-strength normalization (van Eck &amp; Waltman, 2009); standard map/network file import/export (.map, .net, JSON) for interoperability with other science-mapping software.</li>
+<li><b>Clustering &amp; layout.</b> Louvain community detection with resolution parameter (Blondel et al., 2008), modularity Q (Newman, 2006), per-cluster silhouette, force-directed layout.</li>
+<li><b>Structure &amp; dynamics.</b> Brandes (2001) betweenness centrality with pivotal-point flagging (Chen, 2004); Kleinberg (2003) burst detection; sigma novelty (Chen et al., 2010); timeline and overlay views; historiograph of direct citations.</li>
+<li><b>Classic bibliometrics.</b> Corpus h-index (Hirsch, 2005) and g-index (Egghe, 2006); Bradford's Law zones (Bradford, 1934); Lotka's Law fit (Lotka, 1926); thematic strategic map by Callon centrality × density (Callon et al., 1991); RPYS (Marx et al., 2014); three-fields plot; growth heatmaps; world collaboration map.</li>
+<li><b>Data handling.</b> Scopus CSV, Web of Science, PubMed, BibTeX and RIS parsing; OpenAlex corpus building; duplicate merging; thesaurus-based term unification — all client-side.</li>
+</ul>
+</div>
+
+<h2 id="repro">🔁 Reproducibility</h2>
+<div class="card">
+<p>Identical inputs and settings reproduce identical maps: clustering uses a fixed random seed, and all counting is deterministic. Figures export as editable SVG and high-resolution PNG with embedded captions; reports export as standalone HTML and multi-sheet Excel with the underlying tables. The validation package lets any researcher re-run the full audit in minutes (<code>bash run_bi_validation.sh</code>).</p>
+</div>
+
+<h2 id="ethics">🛡 Ethics, privacy &amp; AI transparency</h2>
+<div class="card">
+<ul>
+<li><b>Your data never leave your browser.</b> All parsing and computation are client-side. Nothing is uploaded or stored server-side.</li>
+<li><b>AI assistance is optional and aggregate-only.</b> If you use AI features (cluster naming, map interpretation, gaps, synthesis), only aggregated cluster terms and counts are sent to the AI service — never your file. Every AI output is labelled as machine-generated with a verify-before-citing note, and AI sections in exported reports carry the same label. Disclose AI assistance where your journal's policy requires it; responsibility rests with the authors.</li>
+<li><b>Interoperability.</b> The tool reads and writes widely used bibliometric map and network file formats (.map, .net, JSON), so corpora and maps can move between Biblio Infinity and other science-mapping software.</li>
+</ul>
+</div>
+
+<h2 id="limitations">⚠️ Known limitations (v1.0)</h2>
+<div class="card">
+<ul>
+<li>Betweenness centrality is computed for networks up to 1,200 nodes; clustering coefficient and path metrics are sampled on very large graphs (flagged as approximate in the metrics panel).</li>
+<li>Reference-based analyses (co-citation, coupling, RPYS, historiograph) require exports that include reference lists; reference-string matching is heuristic (first author + year) and can merge or split variants.</li>
+<li>Country detection parses affiliation strings heuristically; check the country table before publication.</li>
+<li>Louvain is non-deterministic across resolutions in principle; Biblio Infinity fixes the seed for reproducibility, but different resolutions yield different (valid) partitions.</li>
+<li>AI interpretations are drafts, not findings — verify against the literature.</li>
+</ul>
+</div>
+
+<h2 id="changelog">🗓 Release notes</h2>
+<div class="card">
+<p><b>v1.0 — 11 June 2026.</b> First public release (beta). Full pipeline: import (Scopus/WoS/PubMed/BibTeX/RIS/OpenAlex) → cleaning → statistics dashboard → science maps (co-occurrence, co-authorship, citation, co-citation, coupling) → advanced metrics (betweenness pivotal points, Kleinberg bursts, sigma, silhouette, modularity) → classic laws (Bradford, Lotka), thematic strategic map, RPYS, three-fields plot, world map, historiograph → AI insights → publication-ready figure and report export. 82-check validation audit published with sync guard; MIT license; citation kit. (Internal redesign history: v9 "Infinity" UI, June 2026.)</p>
+</div>
+
+<footer><div class="wrap">Biblio Infinity v1.0 · © 2026 DrAIStudio · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></div></footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => {
+  const el = document.getElementById(b.dataset.copy);
+  navigator.clipboard.writeText(el.textContent).then(() => {
+    const t = document.getElementById("toast"); t.textContent = "Copied to clipboard"; t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 1600);
+  });
+});
+</script>
+</body>
+</html>
